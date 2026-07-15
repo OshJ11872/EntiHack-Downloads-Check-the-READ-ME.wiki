@@ -4,7 +4,7 @@ Pick the page for your system, or one of the general topic pages below.
 
 ## By operating system
 
-- **[Mac Troubleshooting](Troubleshooting-Mac)** — Gatekeeper blocking, no terminal opening, port conflicts
+- **[Mac Troubleshooting](Mac-Troubleshooting)** — Gatekeeper blocking, no terminal opening, port conflicts
 - **[Windows Troubleshooting](Windows-Troubleshooting)** — SmartScreen, Python/PATH issues, port conflicts
 - **[Linux Troubleshooting](Troubleshooting-Linux)** — permissions, port conflicts, missing packages
 - **[ChromeOS Troubleshooting](Troubleshooting-ChromeOS)** — enabling Linux, file locations, ChromeOS-specific quirks

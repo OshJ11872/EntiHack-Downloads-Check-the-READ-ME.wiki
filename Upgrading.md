@@ -21,12 +21,16 @@ The very first Entihack builds didn't include `update.py`, `backup.py`, `diagnos
 curl -sL -o entihack_latest.zip https://raw.githubusercontent.com/OshJ11872/EntiHack-Downloads-Check-the-READ-ME/main/entihack.zip
 unzip -oq entihack_latest.zip
 rm entihack_latest.zip
+rm -f entihack/rubiscout.py entihack/rubiscout_key.txt.example
 ```
+
+**Why that last line matters:** extracting a zip only *overwrites* files that exist in the new archive — it never deletes files that were removed from the project. Without that last line, `rubiscout.py` (removed as of v2.1) would silently survive the upgrade forever, even though it's supposed to be gone. This was a real gap I found and fixed while testing — confirmed the old command left the file behind, confirmed adding the explicit removal fixes it, and confirmed your data and keys are untouched either way (that line only ever removes those two specific filenames, nothing else).
 
 What this does, in order:
 1. Downloads the current zip from the GitHub repo
 2. Extracts it into your existing `entihack` folder — `-o` overwrites matching files, but since `data/entihack.db` and your key files are never included in any Entihack zip, there's nothing in the new zip that could overwrite them
 3. Deletes the downloaded zip afterward, since you don't need to keep it around
+4. Removes the specific files that were deliberately dropped from the project, since step 2 alone can't do that
 
 **Verify it worked:**
 ```bash

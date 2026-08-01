@@ -13,7 +13,7 @@ Pick the page for your system, or one of the general topic pages below.
 
 - **[FAQ](FAQ)** — dashboard shows no captures, Block button not working, general health check
 - **[Known Issues](Known-Issues)** — real limitations of the current build (SSH capture, geolocation accuracy, rate-limit evasion, etc.)
-
+-**[Upgrade](Upgrade)** - Upgrade your old versions to new ones. 
 ---
 
 If you're not sure which page you need: go to the page matching the computer you're actually running Entihack on. If something still doesn't make sense after that, check the FAQ page — it covers issues that show up the same way on every system.

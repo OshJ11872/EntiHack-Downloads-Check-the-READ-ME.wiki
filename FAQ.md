@@ -37,21 +37,9 @@ curl -I http://localhost:5000/          # dashboard
 
 ---
 
-## "Do I need the AbuseIPDB / Rubiscout key to use Entihack?"
+## "Do I need the AbuseIPDB key to use Entihack?"
 
-No — both are optional add-ons. The honeypot, tarpit, blocking, dashboard, and live viewer all work fully without either one. Without an AbuseIPDB key, the "worldwide reports" column just says so and skips it. Without a Rubiscout key, `rubiscout.py` (a separate, standalone tool for analyzing suspicious emails) simply won't run until you add one.
-
----
-
-## "Why did my own test request get blocked?"
-
-If you hit the honeypot/tarpit repeatedly while testing (e.g. several `curl` commands in a row), you may trip the same rate-based blocking that's meant for real scanners — it doesn't distinguish your own testing traffic from anything else. Unblock yourself with:"Connection refused" on any of these means that specific service isn't running — check its log file and your OS-specific troubleshooting page for the likely cause.
-
----
-
-## "Do I need the AbuseIPDB / Rubiscout key to use Entihack?"
-
-No — both are optional add-ons. The honeypot, tarpit, blocking, dashboard, and live viewer all work fully without either one. Without an AbuseIPDB key, the "worldwide reports" column just says so and skips it. Without a Rubiscout key, `rubiscout.py` (a separate, standalone tool for analyzing suspicious emails) simply won't run until you add one.
+No — both are optional add-ons. The honeypot, tarpit, blocking, dashboard, and live viewer all work fully without either one. Without an AbuseIPDB key, the "worldwide reports" column just says so and skips it. 
 
 ---
 
@@ -60,15 +48,6 @@ No — both are optional add-ons. The honeypot, tarpit, blocking, dashboard, and
 If you hit the honeypot/tarpit repeatedly while testing (e.g. several `curl` commands in a row), you may trip the same rate-based blocking that's meant for real scanners — it doesn't distinguish your own testing traffic from anything else. Unblock yourself with:"Connection refused" on any of these means that specific service isn't running — check its log file and your OS-specific troubleshooting page for the likely cause.
 
 ---
-
-## "Do I need the AbuseIPDB / Rubiscout key to use Entihack?"
-
-No — both are optional add-ons. The honeypot, tarpit, blocking, dashboard, and live viewer all work fully without either one. Without an AbuseIPDB key, the "worldwide reports" column just says so and skips it. Without a Rubiscout key, `rubiscout.py` (a separate, standalone tool for analyzing suspicious emails) simply won't run until you add one.
-
----
-
-## "Why did my own test request get blocked?"
-
-If you hit the honeypot/tarpit repeatedly while testing (e.g. several `curl` commands in a row), you may trip the same rate-based blocking that's meant for real scanners — it doesn't distinguish your own testing traffic from anything else. Unblock yourself with:
-python3 blocker.py list
-python3 blocker.py unblock 127.0.0.1
+## "My upgrade doesn't work."
+Well check the [Upgrading](Upgrading) section to figure it out if you have bigger problems. 
+the first problem is that you might have a V1.0, and the html rejects it out flat.  

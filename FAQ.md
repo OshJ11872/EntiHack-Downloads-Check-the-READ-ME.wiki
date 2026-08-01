@@ -48,6 +48,27 @@ curl -I http://localhost:5000          # dashboard
 
 ---
 
+## "Diagnostics says all five ports are already in use, right after starting fresh"
+
+This almost always means an **earlier** Entihack session is still running in the background — most commonly because it was started with an older, buggy copy where `Stop_Entihack.command` looked like it worked (printed "Stopped") but silently failed to actually kill anything. That bug is fixed as of the current build, but if you'd been running an older copy before upgrading, its leftover processes can still be sitting there.
+
+Check what's actually holding the ports:
+```bash
+lsof -i :2222 -i :8080 -i :8888 -i :5050 -i :5000
+```
+If that shows `honeypot.py`, `tarpit.py`, `api.py`, or `dashboard.py` (they may show up as `Python` rather than those names on some Mac setups), force-kill them directly:
+```bash
+pkill -9 -f "honeypot.py"
+pkill -9 -f "tarpit.py"
+pkill -9 -f "api.py"
+pkill -9 -f "dashboard.py"
+```
+Run the `lsof` command again to confirm it's actually empty, then start Entihack again — diagnostics should show all green this time.
+
+If `lsof` only shows something like your browser (e.g. `Google` in a `CLOSE_WAIT` state) and nothing from Entihack itself, that's harmless — it's just a browser tab's socket finishing its own cleanup, not a real conflict, and it'll clear on its own.
+
+---
+
 ## "Do I need the AbuseIPDB key to use Entihack?"
 
 No — it's an optional add-on. The honeypot, tarpit, blocking, dashboard, and live viewer all work fully without it. Without an AbuseIPDB key, the "worldwide reports" column just says so and skips it.

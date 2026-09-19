@@ -10,8 +10,11 @@ ChromeOS doesn't run `.command` or `.sh` files by double-click the way Mac/Linux
 2. **Get the files into Linux**: open the Files app, find the `entihack` folder (wherever you downloaded/unzipped it), and either move or copy it into the **"Linux files"** location shown in the Files app sidebar. Anything outside that location isn't visible to the Linux container.
 3. **Open the Terminal app** that the Linux setup added to your app launcher.
 4. Navigate into the folder and run it:
-cd entihack
-bash Start_Entihack_Linux.sh
+```bash
+   cd entihack
+   bash Start_Entihack_Linux.sh
+```
+
 ---
 
 ## "cd: entihack: No such file or directory"
@@ -20,29 +23,43 @@ You're not inside the "Linux files" location, or the folder didn't actually copy
 
 ---
 
-## "bash: Start_Entihack_Linux.sh: Permission denied":
+## "bash: Start_Entihack_Linux.sh: Permission denied"
 
+```bash
 chmod +x Start_Entihack_Linux.sh Stop_Entihack_Linux.sh
 bash Start_Entihack_Linux.sh
+```
+
 ---
 
 ## The dashboard doesn't open automatically in the browser
 
-This is expected on ChromeOS — the auto-open feature relies on `xdg-open`, which isn't always present in the Linux container. Just open Chrome yourself and go to: http://localhost:5000/
+This is expected on ChromeOS — the auto-open feature relies on `xdg-open`, which isn't always present in the Linux container. Just open Chrome yourself and go to: [http://localhost:5000](http://localhost:5000)
+
 ---
 
-## "Address already in use" errors:bash Stop_Entihack_Linux.sh
+## "Address already in use" errors
+
+```bash
+bash Stop_Entihack_Linux.sh
+```
 If that doesn't fully clear it:
-pkill -f "python3 honeypot.py"
-pkill -f "python3 tarpit.py"
-pkill -f "python3 api.py"
-pkill -f "python3 dashboard.py"
+```bash
+pkill -f "honeypot\.py"
+pkill -f "tarpit\.py"
+pkill -f "api\.py"
+pkill -f "dashboard\.py"
+```
 Then run `bash Start_Entihack_Linux.sh` again.
 
 ---
 
-## "ModuleNotFoundError" (e.g. "No module named 'flask'"):
+## "ModuleNotFoundError" (e.g. "No module named 'flask'")
+
+```bash
 pip3 install -r requirements.txt --break-system-packages
+```
+
 ---
 
 For issues not specific to ChromeOS (dashboard shows no captures, Block button not working, general health check), see the **[FAQ](FAQ)** page.

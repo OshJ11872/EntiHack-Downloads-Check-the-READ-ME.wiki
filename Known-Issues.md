@@ -22,7 +22,7 @@ The honeypot can't tell intent from behavior. A security researcher or your own 
 
 ## "Worldwide" report counts are per-IP, not per-installation
 
-The AbuseIPDB integration shows real, worldwide report data for a *specific IP address*. It is not the same as "how many people running Entihack have been attacked." There is no shared server that different Entihack installations report into, so no genuine cross-installation total exists yet. `/api/stats` only reports totals for your own single installation, and says so explicitly.
+The AbuseIPDB integration shows real, worldwide report data for a *specific IP address*. It is not the same as "how many people running Entihack have been attacked" — there is no shared server that different Entihack installations report into, so no genuine cross-installation total exists yet. `/api/stats` only reports totals for your own single installation, and says so explicitly.
 
 ## The API key has no expiry or rotation
 
